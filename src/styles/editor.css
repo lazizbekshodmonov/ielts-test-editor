@@ -1,0 +1,213 @@
+/* IELTS Test editor - Global Styles */
+
+* {
+  box-sizing: border-box;
+}
+
+/* Reset and base styles */
+.ielts-editor input,
+.ielts-editor textarea,
+.ielts-editor select,
+.ielts-editor button {
+  font-family: inherit;
+}
+
+.ielts-editor input:focus,
+.ielts-editor textarea:focus,
+.ielts-editor select:focus {
+  outline: none;
+}
+
+/* Scrollbar styles */
+.ielts-editor ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.ielts-editor ::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.ielts-editor ::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.ielts-editor ::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* Animation utilities */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease;
+}
+
+.slide-up {
+  animation: slideUp 0.3s ease;
+}
+
+.slide-down {
+  animation: slideDown 0.3s ease;
+}
+
+/* Utility classes */
+.ielts-editor .text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ielts-editor .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Print styles */
+@media print {
+  .ielts-editor .editor-toolbar,
+  .ielts-editor .block-container__actions,
+  .ielts-editor .block-container__add,
+  .ielts-editor .block-menu,
+  .ielts-editor .ielts-editor__footer {
+    display: none !important;
+  }
+
+  .ielts-editor {
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .ielts-editor .block-container {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+/* Dark theme overrides */
+.ielts-editor--dark input,
+.ielts-editor--dark textarea,
+.ielts-editor--dark select {
+  background: #374151;
+  border-color: #4b5563;
+  color: #f9fafb;
+}
+
+.ielts-editor--dark input:focus,
+.ielts-editor--dark textarea:focus,
+.ielts-editor--dark select:focus {
+  border-color: #60a5fa;
+}
+
+.ielts-editor--dark button {
+  background: #374151;
+  border-color: #4b5563;
+  color: #f9fafb;
+}
+
+.ielts-editor--dark button:hover:not(:disabled) {
+  background: #4b5563;
+}
+
+.ielts-editor--dark .block-container {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+.ielts-editor--dark .block-container:hover {
+  border-color: #4b5563;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .ielts-editor {
+    font-size: 14px;
+  }
+
+  .ielts-editor .block-container {
+    padding: 12px;
+  }
+
+  .ielts-editor .editor-toolbar {
+    padding: 8px 12px;
+  }
+}
+
+/* Accessibility */
+.ielts-editor button:focus-visible,
+.ielts-editor input:focus-visible,
+.ielts-editor textarea:focus-visible,
+.ielts-editor select:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.ielts-editor [disabled] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Loading states */
+.ielts-editor .loading {
+  position: relative;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.ielts-editor .loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid #3b82f6;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
